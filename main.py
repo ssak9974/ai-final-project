@@ -116,6 +116,19 @@ def 검색하기(남김, 설정):
     print("\n[%s 검색 결과]" % 검색어)
     분석하고_출력하기(검색결과, 설정)
 
+def 결과_저장하기(남김):
+    """분류별 분석 결과를 CSV 파일로 저장한다."""
+    표 = 묶기(남김)
+
+    with open("summary.csv", "w", encoding="utf-8-sig", newline="") as f:
+        작성기 = csv.writer(f)
+        작성기.writerow(["음식종류", "합계", "건수", "최댓값"])
+
+        for 분류 in sorted(표, key=lambda k: -표[k][0]):
+            작성기.writerow([분류] + 표[분류])
+
+    print("\n분석 결과를 summary.csv에 저장했습니다.")
+
 def main():
     설정 = config.설정()
     print("=== %s 분석 ===" % 설정["이름"])
@@ -130,8 +143,11 @@ def main():
         " · ".join("%s %d" % (k, v) for k, v in 버림.items())))
 
     분석하고_출력하기(남김, 설정)
+    결과_저장하기(남김)
     검색하기(남김, 설정)
 
 
 if __name__ == "__main__":
     main()
+
+
